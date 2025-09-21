@@ -1,0 +1,201 @@
+/* Modern Floating Label Input */
+.floating-label-container {
+  position: relative;
+  margin-bottom: 1.5rem;
+  width: 100%;
+}
+
+.floating-label-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #6b7280;
+  font-size: 16px;
+  z-index: 2;
+  transition: color 0.3s ease;
+}
+
+.floating-input {
+  width: 100%;
+  padding: 16px 12px 8px 12px;
+  padding-left: icon ? 40px : 12px;
+  border: 2px solid #e5e7eb;
+  border-radius: 8px;
+  font-size: 16px;
+  background: #fff;
+  transition: all 0.3s ease;
+  outline: none;
+  color: #1f2937;
+}
+
+.floating-input:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.floating-input:focus + .floating-label {
+  color: #3b82f6;
+}
+
+.floating-input:focus ~ .input-underline {
+  transform: scaleX(1);
+}
+
+.floating-label {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: #fff;
+  padding: 0 4px;
+  color: #6b7280;
+  font-size: 16px;
+  transition: all 0.3s ease;
+  pointer-events: none;
+  z-index: 1;
+  white-space: nowrap;
+}
+
+.floating-label.floating {
+  top: 0;
+  font-size: 12px;
+  color: #3b82f6;
+  font-weight: 500;
+}
+
+.floating-label-container:has(.input-icon) .floating-label {
+  left: 40px;
+}
+
+.floating-label-container:has(.input-icon) .floating-input {
+  padding-left: 40px;
+}
+
+.required-asterisk {
+  color: #ef4444;
+  margin-left: 2px;
+}
+
+.input-underline {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: #3b82f6;
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+
+.error-message {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
+  font-size: 12px;
+  color: #ef4444;
+  font-weight: 500;
+}
+
+.error-message i {
+  font-size: 14px;
+}
+
+/* Error state */
+.floating-label-container.error .floating-input {
+  border-color: #ef4444;
+}
+
+.floating-label-container.error .floating-input:focus {
+  border-color: #ef4444;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+}
+
+.floating-label-container.error .floating-label {
+  color: #ef4444;
+}
+
+.floating-label-container.error .floating-label.floating {
+  color: #ef4444;
+}
+
+.floating-label-container.error .input-underline {
+  background: #ef4444;
+}
+
+/* Disabled state */
+.floating-label-container.disabled .floating-input {
+  background: #f9fafb;
+  color: #9ca3af;
+  cursor: not-allowed;
+}
+
+.floating-label-container.disabled .floating-label {
+  color: #9ca3af;
+}
+
+.floating-label-container.disabled .input-icon {
+  color: #9ca3af;
+}
+
+/* Focus with icon */
+.floating-label-container:has(.input-icon) .floating-input:focus + .floating-label {
+  color: #3b82f6;
+}
+
+.floating-label-container:has(.input-icon) .floating-input:focus ~ .input-icon {
+  color: #3b82f6;
+}
+
+/* Animation for floating effect */
+@keyframes floatUp {
+  from {
+    top: 50%;
+    font-size: 16px;
+  }
+  to {
+    top: 0;
+    font-size: 12px;
+  }
+}
+
+@keyframes floatDown {
+  from {
+    top: 0;
+    font-size: 12px;
+  }
+  to {
+    top: 50%;
+    font-size: 16px;
+  }
+}
+
+.floating-label.floating {
+  animation: floatUp 0.3s ease-out;
+}
+
+.floating-label:not(.floating) {
+  animation: floatDown 0.3s ease-out;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .floating-input {
+    font-size: 16px; /* Prevent zoom on iOS */
+  }
+  
+  .floating-label {
+    font-size: 16px;
+  }
+  
+  .floating-label.floating {
+    font-size: 12px;
+  }
+}
